@@ -43,6 +43,7 @@ from routers import (
     user_router,
     bookmark_router,
     asset_router,
+    user_group_router,
 )
 from prometheus_fastapi_instrumentator import Instrumentator
 from middleware.access_log import AccessLogMiddleware
@@ -102,6 +103,9 @@ def add_routes(app: FastAPI, version: Version, url_prefix=""):
         + resource_routers.router_list
     ):
         app.include_router(router.create(url_prefix, version))
+
+    # User group router doesn't need versioning
+    app.include_router(user_group_router.router)
 
     app.include_router(create_access_stats_router(url_prefix))
 
